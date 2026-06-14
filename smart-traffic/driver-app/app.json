@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Smart Traffic Driver",
+    "slug": "smart-traffic-driver",
+    "version": "1.0.0",
+    "sdkVersion": "54.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": false,
+    "android": {
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION",
+        "android.permission.INTERNET"
+      ],
+      "package": "com.smarttraffic.driver",
+      "adaptiveIcon": {
+        "backgroundColor": "#0A1628"
+      }
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.smarttraffic.driver",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Camera is required for face verification to securely authenticate your identity.",
+        "NSLocationWhenInUseUsageDescription": "Your GPS location is required during emergency sessions to track the vehicle and override traffic signals.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Your location is tracked even in the background to allow dispatchers to see your availability.",
+        "UIBackgroundModes": ["location", "fetch"]
+      }
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Smart Traffic to access your camera for face verification."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Smart Traffic to use your location during emergency sessions."
+        }
+      ]
+    ],
+    "extra": {
+      "API_BASE_URL": "http://192.168.43.131:5000"
+    }
+  }
+}

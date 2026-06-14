@@ -1,0 +1,158 @@
+/* ═══════════════════════════════════════════════════════════
+   SMART TRAFFIC COMMAND CENTER — Design System
+   Aesthetic: Dark ops / tactical control room
+   Fonts: Space Mono (data/mono) + DM Sans (UI)
+═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Core palette */
+  --bg-void:       #03070f;
+  --bg-deep:       #070d1a;
+  --bg-base:       #0a1220;
+  --bg-raised:     #0e1829;
+  --bg-card:       #111f35;
+  --bg-hover:      #162440;
+  --bg-elevated:   #1a2b47;
+
+  /* Borders */
+  --border-subtle: rgba(255,255,255,0.04);
+  --border-dim:    rgba(255,255,255,0.08);
+  --border-soft:   rgba(255,255,255,0.12);
+  --border-teal:   rgba(0,210,190,0.25);
+
+  /* Brand teal (live/active data) */
+  --teal-bright:   #00d2be;
+  --teal-glow:     #00e8d2;
+  --teal-dim:      rgba(0,210,190,0.15);
+  --teal-faint:    rgba(0,210,190,0.06);
+
+  /* Alert red */
+  --red-bright:    #ff3a5c;
+  --red-glow:      #ff5c78;
+  --red-dim:       rgba(255,58,92,0.15);
+  --red-faint:     rgba(255,58,92,0.06);
+
+  /* Amber (warning) */
+  --amber-bright:  #ffb800;
+  --amber-dim:     rgba(255,184,0,0.15);
+  --amber-faint:   rgba(255,184,0,0.06);
+
+  /* Green (success/active) */
+  --green-bright:  #00e676;
+  --green-dim:     rgba(0,230,118,0.15);
+
+  /* Blue (info) */
+  --blue-bright:   #4a9fff;
+  --blue-dim:      rgba(74,159,255,0.15);
+
+  /* Text */
+  --text-primary:  #e8edf5;
+  --text-secondary:#7a8fa8;
+  --text-muted:    #3d5068;
+  --text-teal:     #00d2be;
+  --text-red:      #ff3a5c;
+  --text-amber:    #ffb800;
+
+  /* Fonts */
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+  --font-ui:   'DM Sans', system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  20px;
+
+  /* Shadows */
+  --shadow-card:  0 1px 3px rgba(0,0,0,0.4), 0 0 0 1px var(--border-subtle);
+  --shadow-teal:  0 0 20px rgba(0,210,190,0.2);
+  --shadow-red:   0 0 20px rgba(255,58,92,0.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 14px; }
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { height: 100vh; display: flex; }
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-soft); }
+
+/* ── Utility classes ───────────────────────────────────── */
+.mono { font-family: var(--font-mono); }
+.text-teal  { color: var(--teal-bright); }
+.text-red   { color: var(--red-bright); }
+.text-amber { color: var(--amber-bright); }
+.text-green { color: var(--green-bright); }
+.text-muted { color: var(--text-secondary); }
+
+/* ── Pulse animation (live indicators) ─────────────────── */
+@keyframes pulse-teal {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,210,190,0.4); }
+  50%       { opacity: 0.8; box-shadow: 0 0 0 6px rgba(0,210,190,0); }
+}
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,58,92,0.5); }
+  50%       { opacity: 0.7; box-shadow: 0 0 0 8px rgba(255,58,92,0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes slide-in-down {
+  from { transform: translateY(-12px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scan {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--teal-bright);
+  animation: pulse-teal 2s infinite;
+  display: inline-block;
+}
+.live-dot.red { background: var(--red-bright); animation: pulse-red 1.5s infinite; }
+
+/* ── Leaflet map overrides ─────────────────────────────── */
+.leaflet-container { background: var(--bg-void) !important; font-family: var(--font-ui); }
+.leaflet-tile { filter: brightness(0.45) saturate(0.3) hue-rotate(180deg); }
+.leaflet-control-attribution { display: none; }
+.leaflet-control-zoom a {
+  background: var(--bg-card) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border-dim) !important;
+}
+.leaflet-control-zoom a:hover { background: var(--bg-elevated) !important; color: var(--text-primary) !important; }
+
+/* ── Button base ───────────────────────────────────────── */
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.15s ease;
+}
+button:disabled { opacity: 0.4; cursor: not-allowed; }

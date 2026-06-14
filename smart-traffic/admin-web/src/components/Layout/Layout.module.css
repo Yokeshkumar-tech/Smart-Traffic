@@ -1,0 +1,223 @@
+.shell {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* ── Sidebar ──────────────────────────────────────────── */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg-deep);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px;
+  gap: 4px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 8px;
+}
+.logoMark {
+  width: 36px; height: 36px;
+  background: var(--teal-faint);
+  border: 1px solid var(--border-teal);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.logoTitle {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal-bright);
+  letter-spacing: 3px;
+}
+.logoSub {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+.connStatus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--bg-raised);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--teal-bright);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.activeChip {
+  margin-left: auto;
+  background: var(--red-dim);
+  color: var(--red-bright);
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(255,58,92,0.3);
+  letter-spacing: 0.5px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  position: relative;
+}
+.navItem:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.navActive {
+  background: var(--teal-faint) !important;
+  color: var(--teal-bright) !important;
+  border: 1px solid var(--border-teal);
+}
+.navActive .navChevron { opacity: 1 !important; }
+.navChevron { margin-left: auto; opacity: 0; color: var(--text-muted); transition: opacity 0.15s; }
+.navItem:hover .navChevron { opacity: 0.5; }
+
+.badge {
+  margin-left: auto;
+  background: var(--red-bright);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 4px;
+  animation: pulse-red 2s infinite;
+}
+
+.adminCard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-raised);
+  margin-top: 8px;
+}
+.adminAvatar {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--teal-dim);
+  border: 1px solid var(--border-teal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--teal-bright);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.adminInfo { flex: 1; min-width: 0; }
+.adminName {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.adminRole { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+.logoutBtn {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.logoutBtn:hover { background: var(--red-dim); color: var(--red-bright); }
+
+/* ── Main ─────────────────────────────────────────────── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-void);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 48px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-deep);
+  flex-shrink: 0;
+}
+.topbarLeft { display: flex; align-items: center; gap: 16px; }
+.topbarDivider { width: 1px; height: 14px; background: var(--border-dim); }
+.timeDisplay {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--teal-bright);
+  letter-spacing: 1px;
+  min-width: 72px;
+}
+.topbarLabel { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; }
+.topbarRight { display: flex; align-items: center; gap: 12px; }
+.alertPill {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--red-dim);
+  border: 1px solid rgba(255,58,92,0.3);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--red-bright);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.alertPill:hover { background: rgba(255,58,92,0.25); }
+
+.content {
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+}
+
+/* ── Toast stack ───────────────────────────────────────── */
+.toastStack {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 9999;
+  pointer-events: none;
+}
+.toastStack > * { pointer-events: all; }

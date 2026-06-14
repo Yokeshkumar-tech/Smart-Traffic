@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "author": "Antigravity AI",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led-red",
+      "top": -90,
+      "left": -120,
+      "attrs": { "color": "red", "label": "RED" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led-yellow",
+      "top": -40,
+      "left": -120,
+      "attrs": { "color": "yellow", "label": "YELLOW" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led-green",
+      "top": 10,
+      "left": -120,
+      "attrs": { "color": "green", "label": "GREEN" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -81,
+      "left": -70,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -31,
+      "left": -70,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 19,
+      "left": -70,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -140,
+      "left": 100,
+      "attrs": { "label": "Buzzer" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 180,
+      "left": -100,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "esp:RX", "", [] ],
+    [ "esp:GND.1", "led-red:C", "black", [ "v0" ] ],
+    [ "esp:GND.1", "led-yellow:C", "black", [ "v0" ] ],
+    [ "esp:GND.1", "led-green:C", "black", [ "v0" ] ],
+    [ "esp:GND.1", "bz1:2", "black", [ "v0" ] ],
+    [ "esp:GND.1", "lcd1:GND", "black", [ "v0" ] ],
+    [ "esp:3V3", "lcd1:VCC", "red", [ "v0" ] ],
+    
+    [ "esp:D18", "r1:1", "red", [ "v0" ] ],
+    [ "r1:2", "led-red:A", "red", [ "v0" ] ],
+    
+    [ "esp:D19", "r2:1", "orange", [ "v0" ] ],
+    [ "r2:2", "led-yellow:A", "orange", [ "v0" ] ],
+    
+    [ "esp:D5", "r3:1", "green", [ "v0" ] ],
+    [ "r3:2", "led-green:A", "green", [ "v0" ] ],
+    
+    [ "esp:D23", "bz1:1", "purple", [ "v0" ] ],
+    
+    [ "esp:D21", "lcd1:SDA", "blue", [ "v0" ] ],
+    [ "esp:D22", "lcd1:SCL", "yellow", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

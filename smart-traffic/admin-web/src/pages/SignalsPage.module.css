@@ -1,0 +1,103 @@
+.page  { display: flex; flex-direction: column; gap: 20px; }
+.header { display: flex; justify-content: space-between; align-items: flex-end; }
+.title  { font-size: 22px; font-weight: 700; color: var(--text-primary); }
+.sub    { font-size: 13px; color: var(--text-secondary); margin-top: 2px; display: flex; align-items: center; gap: 8px; }
+.overridePill {
+  background: var(--amber-faint); color: var(--amber-bright);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(255,184,0,0.3);
+}
+.addBtn {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--teal-bright); color: var(--bg-void);
+  border-radius: var(--radius-sm); padding: 9px 16px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  box-shadow: 0 0 20px rgba(0,210,190,0.2);
+}
+.addBtn:hover { background: var(--teal-glow); }
+
+/* ── Summary bar ──────────────────────────────────────── */
+.summaryBar {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+}
+.summaryCard {
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md); padding: 16px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+
+.loading { text-align: center; padding: 60px; color: var(--text-muted); font-family: var(--font-mono); font-size: 12px; }
+.empty   { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 80px 0; color: var(--text-muted); }
+.emptySub { font-size: 12px; }
+
+/* ── Signal grid ──────────────────────────────────────── */
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px;
+}
+.card {
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); padding: 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border-soft); }
+.cardOverridden {
+  border-color: var(--border-teal) !important;
+  background: linear-gradient(135deg, var(--teal-faint) 0%, var(--bg-card) 100%);
+  box-shadow: var(--shadow-teal);
+}
+.cardInactive { opacity: 0.5; }
+
+.cardHeader { display: flex; align-items: center; justify-content: space-between; }
+.signalIdBadge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--teal-faint); color: var(--teal-bright);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  padding: 4px 10px; border-radius: 5px; border: 1px solid var(--border-teal);
+}
+.cardActions { display: flex; gap: 4px; }
+.toggleBtn { background: transparent; padding: 3px; }
+.toggleBtn:hover { opacity: 0.8; }
+.deleteBtn { width: 26px; height: 26px; background: transparent; color: var(--text-muted); border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+.deleteBtn:hover { background: var(--red-faint); color: var(--red-bright); }
+
+.signalName { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+
+.statusRow { display: flex; align-items: center; gap: 7px; padding: 7px 10px; background: var(--bg-raised); border-radius: 6px; }
+.statusOverridden { background: rgba(0,210,190,0.08); }
+.statusDot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dotActive   { background: var(--teal-bright); animation: pulse-teal 2s infinite; }
+.dotOverridden { background: var(--green-bright); animation: pulse-teal 1s infinite; }
+.dotInactive { background: var(--text-muted); }
+.statusLabel { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.5px; flex: 1; }
+.overrideFlash { font-family: var(--font-mono); font-size: 10px; color: var(--red-bright); background: var(--red-dim); padding: 2px 6px; border-radius: 3px; animation: blink 1s infinite; }
+
+.coords { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-muted); }
+.topicRow { display: flex; align-items: center; gap: 8px; background: var(--bg-base); border-radius: 5px; padding: 6px 9px; }
+.topicLabel { font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); letter-spacing: 1px; flex-shrink: 0; }
+.topicValue { font-size: 11px; color: var(--teal-bright); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lastOverride { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+
+/* ── Modal ────────────────────────────────────────────── */
+.overlay  { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 9000; display: flex; align-items: center; justify-content: center; animation: fade-in 0.2s ease; }
+.modal    { background: var(--bg-card); border: 1px solid var(--border-dim); border-radius: var(--radius-xl); width: 440px; animation: slide-in-down 0.25s ease; }
+.modalHeader { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--border-subtle); font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.closeModal { background: transparent; color: var(--text-muted); }
+.closeModal:hover { color: var(--text-primary); }
+.modalForm { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.formError { background: var(--red-faint); border: 1px solid rgba(255,58,92,0.3); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12px; color: var(--red-bright); }
+.formGrid  { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.formField { display: flex; flex-direction: column; gap: 5px; }
+.formLabel { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: var(--text-muted); }
+.formInput { background: var(--bg-base); border: 1px solid var(--border-dim); border-radius: var(--radius-sm); padding: 9px 11px; color: var(--text-primary); font-family: var(--font-mono); font-size: 13px; outline: none; }
+.formInput:focus { border-color: var(--teal-bright); }
+
+.mqttPreview { display: flex; align-items: center; gap: 10px; background: var(--bg-raised); border-radius: var(--radius-sm); padding: 10px 12px; }
+.mqttLabel { font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); letter-spacing: 1.5px; flex-shrink: 0; }
+
+.flashNote { font-size: 12px; color: var(--text-muted); background: var(--amber-faint); border: 1px solid rgba(255,184,0,0.2); border-radius: var(--radius-sm); padding: 10px 12px; line-height: 1.5; }
+.flashNote strong { color: var(--amber-bright); }
+
+.submitBtn { background: var(--teal-bright); color: var(--bg-void); border-radius: var(--radius-sm); padding: 12px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+.submitBtn:hover:not(:disabled) { background: var(--teal-glow); }
+.successState { padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--text-secondary); font-size: 14px; }
